@@ -11,6 +11,14 @@ import { SITE_NAME, absoluteUrl, truncate } from "@/lib/site";
 
 type Props = { params: Promise<{ slug: string }> };
 
+// Build each product page on its first visit, then serve that copy for an hour
+// instead of re-rendering (and re-querying Supabase) on every request.
+export const revalidate = 3600;
+
+export async function generateStaticParams() {
+  return [];
+}
+
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const product = await getProductBySlug(slug);

@@ -8,6 +8,11 @@ export const size = OG_SIZE;
 export const contentType = "image/png";
 export const revalidate = 86400;
 
+// Without this the image is regenerated (photo fetch + sharp) on every request.
+export async function generateStaticParams() {
+  return [];
+}
+
 export default async function Image({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const product = await getProductBySlug(slug).catch(() => null);
